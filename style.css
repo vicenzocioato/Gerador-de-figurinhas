@@ -2,8 +2,9 @@
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 1rem 0;
     min-height: 100vh;
+    box-sizing: border-box;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -20,11 +21,13 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.1);
     width: 90%;
     max-width: 500px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+/* ---------- Bandeira ---------- */
 #bandeira {
     border: 4px solid white;
     width: 100%;
@@ -33,33 +36,46 @@ body {
     flex-direction: column;
     margin-bottom: 20px;
     overflow: hidden;
+    box-sizing: border-box;
 }
 
-#bandeira div {
+.faixa {
     flex: 1;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     font-weight: 700;
-    -webkit-text-stroke: 1px black;
+    line-height: 1;
+    overflow: hidden;
+    color: #fff;
 }
 
-#faixazul {
-    background-color: #1863a8;
+.faixa.oculta {
+    display: none;
 }
 
-#faixabranca {
-    background-color: #ffffff;
+/* contorno via text-shadow: aparece também na imagem baixada */
+.com-contorno .faixa {
+    text-shadow:
+        -1px -1px 0 #000, 1px -1px 0 #000,
+        -1px 1px 0 #000, 1px 1px 0 #000,
+        0 0 3px rgba(0, 0, 0, .6);
 }
 
-#faixapreta {
-    background-color: #000000;
+/* ---------- Barra de ferramentas ---------- */
+#barra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 20px;
 }
 
 #download {
     cursor: pointer;
-    margin-bottom: 20px;
     font-size: 1.5rem;
     background-color: white;
     color: #1863a8;
@@ -74,11 +90,37 @@ body {
     color: #fff;
 }
 
+.campo-barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #1863a8;
+    cursor: pointer;
+}
+
+/* ---------- Campos por faixa ---------- */
 #col {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.linha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity .2s;
+}
+
+.linha.off {
+    opacity: .5;
 }
 
 input {
@@ -94,12 +136,54 @@ input::placeholder {
     color: #888;
 }
 
-input[type="number"]{
-    width: 40px;
+.texto {
+    flex: 1;
+    min-width: 0;
+}
+
+input[type="number"] {
+    width: 56px;
+    padding: 8px;
+}
+
+input[type="color"] {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 3px;
+    background: white;
+    cursor: pointer;
+}
+
+.olho {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .18);
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.olho:hover:not(:disabled) {
+    background: rgba(255, 255, 255, .32);
+}
+
+.olho:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
 }
 
 @media (max-width: 480px) {
-    #bandeira div {
-        font-size: 1.4rem;
+    #all {
+        padding: 1.25rem;
     }
 }

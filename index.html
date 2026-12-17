@@ -13,29 +13,58 @@
 
 <body>
     <div id="all">
-        <div id="bandeira">
-            <div id="faixazul"></div>
-            <div id="faixabranca"></div>
-            <div id="faixapreta"></div>
+        <div id="bandeira" class="com-contorno">
+            <div class="faixa" id="faixazul"></div>
+            <div class="faixa" id="faixabranca"></div>
+            <div class="faixa" id="faixapreta"></div>
         </div>
 
-        <div>
-        <button id="download"><i class="fa-solid fa-download"></i></button>
-        <input type="number" value="40" id="number" min="0" max="50">
+        <div id="barra">
+            <button id="download" type="button" aria-label="Baixar imagem" title="Baixar imagem">
+                <i class="fa-solid fa-download"></i>
+            </button>
+            <label class="campo-barra">
+                Tamanho
+                <input type="number" value="40" id="number" min="0" max="50">
+            </label>
+            <label class="campo-barra">
+                <input type="checkbox" id="contorno" checked>
+                Contorno
+            </label>
         </div>
 
-        <form action="#" method="get">
+        <form id="col" action="#" method="get">
+            <div class="linha" data-faixa="faixazul">
+                <input type="text" class="texto" id="textocima" placeholder="Texto de cima" aria-label="Texto de cima">
+                <input type="color" class="cor-texto" value="#ffffff" aria-label="Cor do texto de cima" title="Cor do texto">
+                <input type="color" class="cor-faixa" value="#1863a8" aria-label="Cor da faixa de cima" title="Cor da faixa">
+                <button type="button" class="olho" aria-label="Esconder faixa de cima" title="Esconder faixa">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
 
-            <div id="col">
-                <input type="text" id="textocima" placeholder="Texto de cima" >
-                <input type="text" placeholder="Texto do meio" id="textomeio">
-                <input type="text" placeholder="Texto de baixo" id="textobaixo">
+            <div class="linha" data-faixa="faixabranca">
+                <input type="text" class="texto" id="textomeio" placeholder="Texto do meio" aria-label="Texto do meio">
+                <input type="color" class="cor-texto" value="#ffffff" aria-label="Cor do texto do meio" title="Cor do texto">
+                <input type="color" class="cor-faixa" value="#ffffff" aria-label="Cor da faixa do meio" title="Cor da faixa">
+                <button type="button" class="olho" aria-label="Esconder faixa do meio" title="Esconder faixa">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <div class="linha" data-faixa="faixapreta">
+                <input type="text" class="texto" id="textobaixo" placeholder="Texto de baixo" aria-label="Texto de baixo">
+                <input type="color" class="cor-texto" value="#ffffff" aria-label="Cor do texto de baixo" title="Cor do texto">
+                <input type="color" class="cor-faixa" value="#000000" aria-label="Cor da faixa de baixo" title="Cor da faixa">
+                <button type="button" class="olho" aria-label="Esconder faixa de baixo" title="Esconder faixa">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
             </div>
         </form>
-
     </div>
-    <script src="script.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
